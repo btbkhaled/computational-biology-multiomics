@@ -2,7 +2,7 @@
 
 **Computational Biology & Multi-Omics Intelligence**  
 **Signature Project 02 · Oncology & Precision Medicine**  
-**Status:** planning · Phase 0 not started  
+**Status:** Phase 0 complete · **GO for LUAD**  
 **Date:** 5 December 2026
 
 ---
@@ -565,7 +565,7 @@ Quarto report with:
 
 | Phase | Duration | Work | Gate |
 |---|---:|---|---|
-| **P0 — Feasibility audit** | 2–3 days | TCGA/GEO/DepMap availability, sample counts, licenses, versions; go/no-go memo | G0: data audit GO |
+| **P0 — Feasibility audit** | 2–3 days | TCGA/GEO/DepMap availability, sample counts, licenses, versions; go/no-go memo | **G0 passed** · [audit](phase0_data_audit.md) |
 | **P1 — Foundation** | 2–3 days | Repo, uv/renv, Snakemake skeleton, config, manifests, CI | Clean fixture run |
 | **P2 — Bulk QC** | 4–5 days | Sample QC, PCA, purity, batch diagnostics, exclusion log | G1: QC signed off |
 | **P3 — Differential expression** | 5–6 days | DESeq2 primary, edgeR/limma sensitivity, figures | G2: DE concordance |
@@ -624,21 +624,22 @@ bulk signature and validation are defensible.
 
 ## 14. Open decisions
 
-These need a decision before or during Phase 0:
+Phase 0 has settled the core choices:
 
-1. **Case study:** confirm LUAD (preferred) or switch to BRCA.
-2. **Validation cohorts:** confirm GSE10072 for tumour/normal and GSE72094 for
-   survival after the audit.
-3. **Dashboard:** Plotly Dash (preferred, Python-native) or a Next.js front end
-   fed by precomputed artifacts.
+1. **Case study:** LUAD confirmed — GO with conditions (see audit).
+2. **Validation cohorts:** GSE10072 for tumour/normal; GSE72094 for exploratory
+   survival; GSE68465 as sensitivity.
+3. **Dashboard:** Plotly Dash remains the preferred Python-native option.
 4. **Deployment:** Docker on Render/Fly.io, or a static Quarto report plus a
-   local-only dashboard. Vercel is not a natural host for a Python Dash server.
+   local dashboard. Vercel is not a natural host for a Python Dash server.
 5. **Multi-omics scope:** RNA + methylation + CNV as the primary integration;
-   mutations optional.
-6. **Single-cell subset:** target 40k–80k cells; confirm compute budget.
+   mutations optional. Phase 0 found 491 patients with all four.
+6. **Single-cell subset:** target 40k–80k cells after QC; raw UMI matrix is
+   409 MB, so compute is the constraint rather than download.
 7. **Repository visibility:** private during development, public at release.
-8. **Timeline:** 10–12 weeks full-time vs a narrower MVP (bulk + validation +
-   dashboard first, single-cell and multi-omics second).
+8. **DepMap licence:** 26Q3 is research-use only and cannot be redistributed
+   without its terms. Use 24Q4 (CC BY 4.0) if a clearly redistributable public
+   dependency layer is required.
 
 ---
 
