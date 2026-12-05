@@ -41,9 +41,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "/",
     title: "Multi-Omics Intelligence · LUAD",
     description:
       "Tumour–normal transcriptomics, single-cell localisation, multi-omics factors and DepMap dependencies in lung adenocarcinoma.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Multi-Omics Intelligence — from tumours to mechanisms",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Multi-Omics Intelligence · LUAD",
+    description:
+      "Tumour–normal transcriptomics, single-cell localisation, multi-omics factors and DepMap dependencies in lung adenocarcinoma.",
+    images: ["/og.png"],
   },
 };
 

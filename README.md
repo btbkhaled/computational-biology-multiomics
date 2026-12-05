@@ -10,7 +10,7 @@
 > **Status:** V1 development complete · Phase 0 GO · research use only  
 > **Case study:** lung adenocarcinoma (LUAD)  
 > **Live demo:** <https://computational-biology-multiomics.vercel.app>  
-> **Repository:** `computational-biology-multiomics`
+> **Repository:** [btbkhaled/computational-biology-multiomics](https://github.com/btbkhaled/computational-biology-multiomics)
 
 An end-to-end computational-biology platform for bulk RNA-seq, single-cell
 transcriptomics, pathway analysis and multi-omics integration — built around one
