@@ -76,10 +76,7 @@ def supplementary_file_inventory(accession: str) -> list[dict[str, Any]]:
     listing_url = f"{GEO_FTP}/{prefix}/{accession}/suppl/"
     html = get_text(listing_url)
     names = sorted(
-        {
-            match.group(1)
-            for match in re.finditer(r'href="([^"]+\.(?:gz|rds|xlsx|txt))"', html)
-        }
+        {match.group(1) for match in re.finditer(r'href="([^"]+\.(?:gz|rds|xlsx|txt))"', html)}
     )
     files: list[dict[str, Any]] = []
     for name in names:

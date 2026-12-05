@@ -1,0 +1,132 @@
+"""End-to-end orchestration for the LUAD multi-omics project.
+
+This DAG is intentionally explicit: each rule calls the documented module rather
+than duplicating analysis logic. Raw and processed data are gitignored.
+"""
+
+configfile: "config/datasets.yaml"
+
+PY = "uv run python -m"
+R = "Rscript"
+
+rule all:
+    input:
+        "dashboard/src/data/overview.json",
+        "dashboard/src/data/differential_expression.json",
+        "reports/scientific_report.md",
+
+rule phase0:
+    output:
+        "data/manifests/phase0_audit.json",
+    shell:
+        f"{PY} multiomics.audit.phase0"
+
+rule download_rna:
+    output:
+        "data/manifests/tcga_files.json",
+    shell:
+        f"{PY} multiomics.ingest.gdc --datasets rna,clinical"
+
+rule download_multiomics:
+    output:
+        "data/manifests/tcga_files_multiomics.json",
+    shell:
+        f"{PY} multiomics.ingest.gdc --datasets methylation,mutation,copy_number,clinical "
+        "--manifest data/manifests/tcga_files_multiomics.json"
+
+rule clinical:
+    input:
+        "data/manifests/tcga_files.json",
+    output:
+        "data/processed/tcga_luad/clinical.csv",
+    shell:
+        f"{PY} multiomics.bulk.clinical"
+
+rule counts:
+    input:
+        "data/processed/tcga_luad/clinical.csv",
+        "data/manifests/tcga_files.json",
+    output:
+        "data/processed/tcga_luad/counts.tsv.gz",
+    shell:
+        f"{PY} multiomics.bulk.counts"
+
+rule deseq2:
+    input:
+        "data/processed/tcga_luad/counts.tsv.gz",
+        "data/processed/tcga_luad/samples.csv",
+    output:
+        "data/processed/tcga_luad/deseq2_results.tsv.gz",
+    shell:
+        f"{R} R/deseq2.R data/processed/tcga_luad/counts.tsv.gz "
+        "data/processed/tcga_luad/samples.csv data/processed/tcga_luad"
+
+rule signature:
+    input:
+        "data/processed/tcga_luad/deseq2_results.tsv.gz",
+    output:
+        "data/processed/signature/signature_v1.json",
+    shell:
+        f"{PY} multiomics.bulk.signature"
+
+rule enrichment:
+    input:
+        "data/processed/tcga_luad/deseq2_results.tsv.gz",
+    output:
+        "data/processed/enrichment/enrichment.json",
+    shell:
+        f"{PY} multiomics.bulk.enrichment"
+
+rule validate_gse10072:
+    input:
+        "data/processed/signature/signature_v1.json",
+    output:
+        "data/processed/validation/gse10072_validation.json",
+    shell:
+        f"{PY} multiomics.validation.gse10072"
+
+rule validate_gse72094:
+    input:
+        "data/processed/signature/signature_v1.json",
+    output:
+        "data/processed/validation/gse72094_survival.json",
+    shell:
+        f"{PY} multiomics.validation.gse72094"
+
+rule singlecell:
+    input:
+        "data/processed/signature/signature_v1.json",
+    output:
+        "data/processed/singlecell/scrna_summary.json",
+    shell:
+        f"{PY} multiomics.singlecell.select && {PY} multiomics.singlecell.process"
+
+rule multiomics:
+    input:
+        "data/processed/tcga_luad/vst_top2000.tsv.gz",
+        "data/manifests/tcga_files_multiomics.json",
+    output:
+        "data/processed/multiomics/mofa_summary.json",
+    shell:
+        f"{PY} multiomics.multiomics.build"
+
+rule depmap:
+    input:
+        "data/processed/signature/signature_v1.json",
+    output:
+        "data/processed/depmap/depmap_summary.json",
+    shell:
+        f"{PY} multiomics.depmap.analysis"
+
+rule dashboard_export:
+    input:
+        "data/processed/validation/gse10072_validation.json",
+        "data/processed/validation/gse72094_survival.json",
+        "data/processed/enrichment/enrichment.json",
+        "data/processed/singlecell/scrna_summary.json",
+        "data/processed/multiomics/mofa_summary.json",
+        "data/processed/depmap/depmap_summary.json",
+    output:
+        "dashboard/src/data/overview.json",
+    shell:
+        f"{PY} multiomics.export_dashboard"

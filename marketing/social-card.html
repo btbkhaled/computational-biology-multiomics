@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Multi-Omics Intelligence — launch card</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        background: #05070d;
+        color: #e6edf6;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        padding: 52px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(45, 212, 191, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(45, 212, 191, 0.055) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: radial-gradient(ellipse at 28% 18%, black 0%, transparent 74%);
+      }
+      .glow {
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        right: -260px;
+        top: -330px;
+        background: radial-gradient(circle, rgba(20, 184, 166, 0.23), transparent 64%);
+      }
+      .glow-2 {
+        position: absolute;
+        width: 620px;
+        height: 620px;
+        left: -280px;
+        bottom: -380px;
+        background: radial-gradient(circle, rgba(125, 211, 252, 0.13), transparent 65%);
+      }
+      .content { position: relative; z-index: 2; }
+      .badges { display: flex; align-items: center; gap: 12px; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(45, 212, 191, 0.28);
+        background: rgba(45, 212, 191, 0.07);
+        color: #5eead4;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .dot { width: 7px; height: 7px; border-radius: 999px; background: #2dd4bf; box-shadow: 0 0 14px #2dd4bf; }
+      .muted-badge {
+        border-color: rgba(148, 163, 184, 0.22);
+        background: rgba(148, 163, 184, 0.06);
+        color: #94a3b8;
+      }
+      h1 {
+        margin-top: 30px;
+        font-size: 66px;
+        line-height: 1.01;
+        letter-spacing: -0.045em;
+        font-weight: 650;
+        max-width: 900px;
+      }
+      h1 span { display: block; }
+      .gradient {
+        background: linear-gradient(100deg, #5eead4 0%, #7dd3fc 55%, #c4b5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .subtitle {
+        margin-top: 22px;
+        max-width: 750px;
+        color: #94a3b8;
+        font-size: 19px;
+        line-height: 1.55;
+      }
+      .metrics {
+        display: flex;
+        margin-top: 36px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        padding-top: 26px;
+      }
+      .metric { padding-right: 32px; margin-right: 32px; border-right: 1px solid rgba(148, 163, 184, 0.16); }
+      .metric:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+      .value { font-family: "JetBrains Mono", Menlo, monospace; font-size: 30px; font-weight: 600; color: #f1f5f9; letter-spacing: -0.02em; }
+      .value em { font-style: normal; color: #5eead4; }
+      .label { margin-top: 6px; color: #64748b; font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; font-weight: 600; }
+      .footer { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: 12px; }
+      .stack { font-family: "JetBrains Mono", Menlo, monospace; }
+      .footnote { color: #475569; }
+      .umap {
+        position: absolute;
+        right: 45px;
+        top: 145px;
+        width: 390px;
+        height: 390px;
+        opacity: 0.92;
+      }
+      .umap circle { opacity: 0.65; }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow"></div>
+    <div class="glow-2"></div>
+
+    <div class="content">
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Signature Project 02</span>
+        <span class="badge muted-badge">Computational Biology &amp; Multi-Omics</span>
+      </div>
+
+      <h1>
+        <span>From tumours</span>
+        <span class="gradient">to mechanisms.</span>
+      </h1>
+
+      <p class="subtitle">
+        LUAD tumour–normal signature, independent validation, single-cell
+        localisation, MOFA+ multi-omics and DepMap dependency evidence — reproducible
+        from public data.
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="value">17,806</div>
+          <div class="label">FDR &lt; 0.05 genes</div>
+        </div>
+        <div class="metric">
+          <div class="value"><em>0.999</em></div>
+          <div class="label">Validation AUC</div>
+        </div>
+        <div class="metric">
+          <div class="value">26,087</div>
+          <div class="label">Single cells</div>
+        </div>
+        <div class="metric">
+          <div class="value">471</div>
+          <div class="label">Multi-omics patients</div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="umap" viewBox="0 0 390 390" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(45,212,191,0.16)" />
+          <stop offset="100%" stop-color="rgba(45,212,191,0)" />
+        </radialGradient>
+      </defs>
+      <circle cx="195" cy="195" r="185" fill="url(#glow)" stroke="none" />
+      <g fill="#2dd4bf">
+        <circle cx="130" cy="120" r="26" /><circle cx="150" cy="145" r="20" />
+        <circle cx="110" cy="160" r="18" /><circle cx="175" cy="100" r="16" />
+        <circle cx="205" cy="135" r="22" /><circle cx="230" cy="155" r="15" />
+        <circle cx="250" cy="190" r="20" /><circle cx="270" cy="150" r="13" />
+        <circle cx="280" cy="220" r="25" /><circle cx="245" cy="245" r="18" />
+        <circle cx="205" cy="270" r="24" /><circle cx="160" cy="265" r="20" />
+        <circle cx="125" cy="235" r="18" /><circle cx="95" cy="205" r="14" />
+        <circle cx="210" cy="210" r="16" />
+      </g>
+      <g fill="#7dd3fc">
+        <circle cx="300" cy="115" r="9" /><circle cx="320" cy="180" r="7" />
+        <circle cx="315" cy="250" r="8" /><circle cx="285" cy="300" r="10" />
+        <circle cx="225" cy="315" r="8" /><circle cx="150" cy="315" r="7" />
+        <circle cx="80" cy="280" r="8" /><circle cx="60" cy="195" r="7" />
+      </g>
+      <g fill="#c4b5fd">
+        <circle cx="90" cy="100" r="7" /><circle cx="340" cy="80" r="6" />
+        <circle cx="350" cy="300" r="6" /><circle cx="120" cy="345" r="7" />
+      </g>
+    </svg>
+
+    <div class="footer">
+      <span class="stack">TCGA · GEO · DESeq2 · Scanpy · MOFA+ · DepMap · Next.js</span>
+      <span class="footnote">Research use only</span>
+    </div>
+  </body>
+</html>

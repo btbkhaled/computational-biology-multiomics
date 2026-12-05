@@ -18,7 +18,7 @@ oncological question in **lung adenocarcinoma (LUAD)**. It combines:
 - single-cell localisation of the candidate signature;
 - multi-omics integration of RNA, methylation, copy number and mutations;
 - DepMap dependency and drug–target association;
-- a Dash/Plotly dashboard and a scientific report.
+- a Next.js/Recharts dashboard, Plotly report figures and a scientific report.
 
 The objective is not to “run every omics tool”. It is to produce a **small,
 auditable chain of evidence**: a locked transcriptomic signature, an independent
@@ -134,9 +134,9 @@ validation data are loaded into the modelling notebook.
 
 GSE131907 (Kim et al.) profiles lung adenocarcinoma and adjacent tissue with
 10x Genomics. Phase 0 will verify sample-level metadata and select primary
-tumour and normal-lung samples. A fixed, documented subset (target: 40,000–80,000
-cells after QC) keeps runtime manageable; the selection rule is based on sample
-metadata, not on results.
+tumour and normal-lung samples. A fixed, cell-type-capped subset of **26,087
+cells** keeps runtime manageable; the selection rule is based on sample metadata
+and cell-type caps, not on results.
 
 ### 5.4 DepMap
 
@@ -196,7 +196,7 @@ metadata, not on results.
                        └──────────┬───────┘
                                   │
                     ┌─────────────▼─────────────┐
-                    │ Dash / Plotly dashboard   │
+                    │ Next.js / Recharts UI     │
                     │ Quarto scientific report  │
                     │ Docker · CI · tests       │
                     └───────────────────────────┘
@@ -445,7 +445,9 @@ multi-omic signal.
 
 ### 7.10 Dashboard
 
-**Stack:** Plotly Dash + Dash Bootstrap Components, precomputed Parquet/JSON.
+**Stack:** Next.js App Router + TypeScript + Recharts, precomputed JSON. Plotly is
+used for static scientific-report figures. The dashboard is deployable on Vercel
+and reads only versioned artifacts.
 
 **Pages:**
 
@@ -629,17 +631,16 @@ Phase 0 has settled the core choices:
 1. **Case study:** LUAD confirmed — GO with conditions (see audit).
 2. **Validation cohorts:** GSE10072 for tumour/normal; GSE72094 for exploratory
    survival; GSE68465 as sensitivity.
-3. **Dashboard:** Plotly Dash remains the preferred Python-native option.
-4. **Deployment:** Docker on Render/Fly.io, or a static Quarto report plus a
-   local dashboard. Vercel is not a natural host for a Python Dash server.
+3. **Dashboard:** Next.js/Recharts selected, consistent with the portfolio stack
+   and deployable on Vercel. Plotly is reserved for static report figures.
+4. **Deployment:** Vercel for the dashboard; Docker for local reproducibility.
 5. **Multi-omics scope:** RNA + methylation + CNV as the primary integration;
    mutations optional. Phase 0 found 491 patients with all four.
-6. **Single-cell subset:** target 40k–80k cells after QC; raw UMI matrix is
-   409 MB, so compute is the constraint rather than download.
+6. **Single-cell subset:** 26,087 cells selected with cell-type caps; raw UMI
+   matrix is 409 MB, so compute is the constraint rather than download.
 7. **Repository visibility:** private during development, public at release.
 8. **DepMap licence:** 26Q3 is research-use only and cannot be redistributed
-   without its terms. Use 24Q4 (CC BY 4.0) if a clearly redistributable public
-   dependency layer is required.
+   without its terms. The public dependency layer uses **24Q4 (CC BY 4.0)**.
 
 ---
 

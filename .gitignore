@@ -22,9 +22,12 @@ renv/python/
 data/raw/
 data/interim/
 data/processed/
+data/manifests/tcga_files*.json
+data/manifests/download_failures.json
 results/
 cache/
 logs/
+.snakemake/
 
 # Local configuration and secrets
 .env
@@ -32,6 +35,12 @@ logs/
 !.env.example
 
 # Dashboard / report build output
+dashboard/node_modules/
+marketing/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/.vercel/
+dashboard/*.tsbuildinfo
 dashboard/assets/generated/
 reports/_site/
 reports/_freeze/

@@ -1,0 +1,246 @@
+{
+  "access_date": "2026-12-05",
+  "config": {
+    "path": "config/datasets.yaml",
+    "sha256": "63076cafce205037c78a32242ace0fc7b5b2727c2cbbe345cbccf38a684ee2e2"
+  },
+  "gdc": {
+    "api": "https://api.gdc.cancer.gov",
+    "clinical": {
+      "cases": 585,
+      "cases_with_diagnosis_follow_up": 17,
+      "clinical_supplement_files": 623,
+      "clinical_supplement_size_gb": 0.02,
+      "dead_with_days_to_death": 184,
+      "note": "Diagnosis-level follow-up is sparse in the case API; censoring times for alive patients require parsing the GDC clinical supplement XML or using TCGAbiolinks. Death dates are available for deceased cases.",
+      "stage_available": 514,
+      "stage_missing": 71,
+      "vital_status_counts": {
+        "Alive": 334,
+        "Dead": 188,
+        "missing": 63
+      }
+    },
+    "copy_number": {
+      "files": 503,
+      "patients": 503,
+      "sample_type_associations": {
+        "blood derived normal": 403,
+        "primary tumor": 503,
+        "solid tissue normal": 100
+      },
+      "size_gb": 1.73,
+      "workflow": "ASCAT3"
+    },
+    "methylation": {
+      "files": 710,
+      "patients": 579,
+      "sample_type_counts": {
+        "primary tumor": 652,
+        "recurrent tumor": 2,
+        "solid tissue normal": 56
+      },
+      "size_gb": 8.12
+    },
+    "multiomics": {
+      "note": "Patient counts are derived from TCGA sample barcodes; the all-four intersection is the primary multi-omics analysis set after matching and quality control.",
+      "rna_and_methylation_patients": 516,
+      "rna_methylation_and_cnv_patients": 500,
+      "rna_methylation_mutation_and_cnv_patients": 491
+    },
+    "mutation": {
+      "files": 618,
+      "patients": 559,
+      "sample_type_associations": {
+        "blood derived normal": 461,
+        "ffpe scrolls": 4,
+        "primary tumor": 612,
+        "recurrent tumor": 2,
+        "solid tissue normal": 157
+      },
+      "size_gb": 0.06
+    },
+    "project": {
+      "case_count": 585,
+      "file_count": 36740,
+      "file_size_tb": 349.9,
+      "name": "Lung Adenocarcinoma",
+      "project_id": "TCGA-LUAD",
+      "state": "open"
+    },
+    "rna": {
+      "files": 601,
+      "normal_only_patients": 1,
+      "paired_tumour_normal_patients": 58,
+      "patients": 518,
+      "sample_type_counts": {
+        "primary tumor": 540,
+        "recurrent tumor": 2,
+        "solid tissue normal": 59
+      },
+      "size_gb": 2.55,
+      "tumor_only_patients": 457,
+      "workflows": {
+        "STAR - Counts": 601
+      }
+    },
+    "storage": {
+      "selected_open_data_gb": 12.46
+    }
+  },
+  "generated_at": "2026-12-05T05:50:23.167915+00:00",
+  "geo": {
+    "cache_dir": "data/raw/geo",
+    "cohorts": {
+      "GSE10072": {
+        "composition": {
+          "matrix_path": "data/raw/geo/GSE10072_series_matrix.txt.gz",
+          "matrix_sha256": "68fc224d6c23b1802ddc2223a0433c8cf25f11cdb9606e33736f4a0c098496af",
+          "matrix_size_bytes": 13021909,
+          "matrix_size_mb": 13.0,
+          "normal_samples": 49,
+          "paired_patients": 33,
+          "samples": 107,
+          "source_counts": {
+            "Adenocarcinoma of the Lung": 58,
+            "Normal Lung Tissue": 49
+          },
+          "tumour_samples": 58
+        },
+        "n_samples": 107,
+        "platform": "GPL96",
+        "pubmed_ids": [
+          "18297132"
+        ],
+        "role": "tumour_normal_validation",
+        "summary": "Tobacco smoking is responsible for over 90% of lung cancer cases, and yet the precise molecular alterations induced by smoking in lung that develop into cancer and impact survival have remained obscure.   We performed gene expression analysis using HG-U133A Affymetrix chips on 135 fresh frozen tissue samples of adenocarcinoma and paired noninvolved lung tissue from current, former and never smokers, with biochemically validated smoking information.  ANOVA analysis adjusted for potential confounders, multiple testing procedure, Gene Set Enrichment Analysis, and GO-functional classification were conducted for gene selection. Results were confirmed in independent adenocarcinoma and non-tumor tissues from two studies.  We identified a gene expression signature characteristic of smoking that includes cell cycle genes, particularly those involved in the mitotic spindle formation (e.g., NEK2, TTK, PRC1). Expression of these genes strongly differentiated both smokers from non-smokers in lung tumors and early stage tumor tissue from non-tumor tissue (p<0.001 and fold-change>1.5, for each comparison), consistent with an important role for this pathway in lung carcinogenesis induced by smoking. These changes persisted many years after smoking cessation. NEK2 (p<0.001) and TTK (p=0.002) expression in the noninvolved lung tissue was also associated with a 3-fold increased risk of mortality from lung adenocarcinoma in smokers.   Our work provides insight into the smoking-related mechanisms of lung neoplasia, and shows that the very mitotic genes known to be involved in cancer development are induced by smoking and affect survival. These genes are candidate targets for chemoprevention and treatment of lung cancer in smokers. Keywords: comparative genomics",
+        "title": "Gene expression signature of cigarette smoking and its role in lung adenocarcinoma development and survival",
+        "uid": "200010072"
+      },
+      "GSE131907": {
+        "n_samples": 58,
+        "platform": "GPL16791",
+        "pubmed_ids": [
+          "32385277",
+          "40517220"
+        ],
+        "role": "single_cell",
+        "summary": "We performed single cell RNA sequencing (scRNA-seq) for 208,506 cells derived from 58 lung adenocarcinomas from 44 patients, which covers primary tumour, lymph node and brain metastases, and pleural effusion in addition to normal lung tissues and lymph nodes. The extensive single cell profiles depicted a complex cellular atlas of lung adenocarcinoma progression which includes cancer, stromal, and immune cells in the surrounding tumor microenvironments.",
+        "supplementary_files": [
+          {
+            "filename": "GSE131907_Lung_Cancer_Feature_Summary.xlsx",
+            "size_bytes": 19500,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_Feature_Summary.xlsx"
+          },
+          {
+            "filename": "GSE131907_Lung_Cancer_cell_annotation.txt.gz",
+            "size_bytes": 1886187,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_cell_annotation.txt.gz"
+          },
+          {
+            "filename": "GSE131907_Lung_Cancer_normalized_log2TPM_matrix.rds.gz",
+            "size_bytes": 865847230,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.rds.gz"
+          },
+          {
+            "filename": "GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz",
+            "size_bytes": 3065932358,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
+          },
+          {
+            "filename": "GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz",
+            "size_bytes": 633500069,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz"
+          },
+          {
+            "filename": "GSE131907_Lung_Cancer_raw_UMI_matrix.txt.gz",
+            "size_bytes": 408736818,
+            "status_code": 200,
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_raw_UMI_matrix.txt.gz"
+          }
+        ],
+        "title": "Single cell RNA sequencing of lung adenocarcinoma",
+        "uid": "200131907"
+      },
+      "GSE68465": {
+        "n_samples": 462,
+        "platform": "GPL96",
+        "pubmed_ids": [
+          "18641660"
+        ],
+        "role": "survival_sensitivity",
+        "summary": "Here we report a large, training*testing, multi-site, blinded validation study to characterize the performance of several prognostic models based on gene expression for 442 lung adenocarcinomas. The hypotheses proposed examined whether microarray measurements of gene expression either alone or combined with basic clinical covariates (stage, age, sex) could be used to predict overall survival in lung cancer subjects. Several models examined produced risk scores that substantially correlated with actual subject outcome. Most methods performed better with clinical data, supporting the combined use of clinical and molecular information when building prognostic models for early-stage lung cancer. This study also provides the largest available set of microarray data with extensive pathological and clinical annotation for lung adenocarcinomas.",
+        "title": "caArray_jacob-00182: Gene expression-based survival prediction in lung adenocarcinoma: a multi-site, blinded validation study",
+        "uid": "200068465"
+      },
+      "GSE72094": {
+        "n_samples": 442,
+        "platform": "GPL15048",
+        "pubmed_ids": [
+          "26477306"
+        ],
+        "role": "survival_validation",
+        "summary": "While mutations in the KRAS oncogene are amongst the most prevalent in human cancer, there are few successful treatments to target these tumors. It is also likely that heterogeneity in KRAS-mutant tumor biology significantly contributes to the response to therapy. We hypothesized that presence of commonly co-occurring mutations in STK11 and TP53 tumor suppressors may represent a significant source of heterogeneity in KRAS-mutant tumors.  To address this, we utilized a large cohort of resected tumors from 442 lung adenocarcinoma patients with data including annotation of prevalent driver mutations (KRAS, EGFR) and tumor suppressor mutations (STK11 and TP53), microarray-based gene expression and clinical covariates including overall survival (OS). Specifically, we determined impact of STK11 and TP53 mutations on a new KRAS mutation-associated gene expression signature as well as previously defined signatures of tumor cell proliferation and immune surveillance responses. Interestingly, STK11, but not TP53 mutations, were associated with highly elevated expression of KRAS mutation-associated genes. Mutations in TP53 and STK11 also impacted tumor biology regardless of KRAS status, with TP53 strongly associated with enhanced proliferation and STK11 with suppression of immune surveillance. These findings illustrate the remarkably distinct ways through which tumor suppressor mutations may contribute to heterogeneity in KRAS-mutant tumor biology. In addition, these studies point to novel associations between gene mutations and immune surveillance that could impact the response to immunotherapy.",
+        "title": "KRAS mutation-associated gene expression, p53 and STK11 mutations, proliferation and immune surveillance in lung adenocarcinoma",
+        "uid": "200072094"
+      }
+    },
+    "note": "GSE10072 composition is computed from the series matrix header. Other cohort compositions are verified in Phase 1 against sample metadata."
+  },
+  "project": {
+    "label": "Lung adenocarcinoma",
+    "name": "LUAD",
+    "repository": "computational-biology-multiomics"
+  },
+  "resources": {
+    "configured": {
+      "chembl_release": "37",
+      "open_targets_release": "26.09"
+    },
+    "depmap": {
+      "files": {
+        "CRISPRGeneDependency.csv": {
+          "md5": "2c55c5a3e7ad07b7361e57a0e8cfb155",
+          "url": null
+        },
+        "CRISPRGeneEffect.csv": {
+          "md5": "a0a87b48137996f620437604b8c2eb79",
+          "url": null
+        },
+        "Model.csv": {
+          "md5": "a7423dbf345fcf5a822ab5fc7e854e5c",
+          "url": null
+        },
+        "OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv": {
+          "md5": "b45585365eb9580bcf4618791ea87f76",
+          "url": null
+        }
+      },
+      "note": "The no-captcha catalogue provides release metadata and checksums but not download URLs for the current release. Model.csv must be obtained through the DepMap portal after accepting its terms.",
+      "release": "DepMap Public 26Q3",
+      "release_date": "2026-09-30"
+    },
+    "ensembl": {
+      "assembly": "GRCh38.p14",
+      "assembly_accession": "GCA_000001405.29",
+      "release": 116
+    },
+    "msigdb": {
+      "hallmark_head": {
+        "content_length": "20552",
+        "content_type": "text/plain",
+        "status_code": 200
+      },
+      "hallmark_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.symbols.gmt",
+      "release": "2026.2.Hs"
+    },
+    "note": "Versions are pinned at audit time. Resource versions are re-checked before every release and stored with the analysis manifest."
+  },
+  "run_id": "d68d7726-49fa-4ede-b6ed-77d65be9b7e1",
+  "schema_version": "1.0"
+}

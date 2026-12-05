@@ -147,7 +147,7 @@ not the pre-normalised matrix, for Scanpy QC.
 |---|---|---|
 | Ensembl | **release 116**, GRCh38.p14 | REST `info/software` and `info/assembly` |
 | MSigDB | **2026.2.Hs** | Release directory; Hallmark GMT HTTP 200 |
-| DepMap | **Public 26Q3** (2026-09-30) | No-captcha catalogue |
+| DepMap | **Public 26Q3** audited (2026-09-30) · **24Q4** used for public dependency layer | No-captcha catalogue / figshare |
 | Open Targets | 26.09 (configured) | Platform release notes |
 | ChEMBL | 37 (configured) | Open Targets source table |
 
@@ -162,8 +162,9 @@ DepMap file checksums are frozen in the manifest:
 
 **Condition:** the no-captcha endpoint publishes metadata and checksums but not
 download URLs for the current release. `Model.csv` must be downloaded through
-the DepMap portal after accepting its terms. Phase 1 cannot compute the exact
-LUAD line count until that file is present.
+the DepMap portal after accepting its terms. For the public dashboard, the
+analysis uses **DepMap 24Q4** under CC BY 4.0; 26Q3 remains the audited current
+release and is not redistributed.
 
 ---
 

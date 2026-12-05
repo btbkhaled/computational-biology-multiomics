@@ -49,10 +49,12 @@ Links:
 
 **Important:** the licence changed after 24Q4.
 
-- **Pinned release:** DepMap Public **26Q3** (2026-09-30).
-- **Terms:** research use only; commercial use is excluded without a separate
-  licence. The current terms restrict direct sale, incorporation into a product,
-  and use to train or enhance models other than for internal research or
+- **Audited release:** DepMap Public **26Q3** (2026-09-30).
+- **Analysis release:** DepMap Public **24Q4** (CC BY 4.0) for the public
+  dependency layer, because 26Q3 is not redistributable under CC BY 4.0.
+- **Terms for 26Q3:** research use only; commercial use is excluded without a
+  separate licence. The current terms restrict direct sale, incorporation into a
+  product, and use to train or enhance models other than for internal research or
   non-profit research sharing.
 - **Attribution:** acknowledge the Broad Institute and cite the exact DepMap
   release.

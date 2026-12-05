@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the repository and the underlying data resources."
+title: "Computational Biology & Multi-Omics Intelligence"
+version: "1.0.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Khaled"
+    given-names: "B. T."
+repository-code: "https://github.com/btbkhaled/computational-biology-multiomics"
+license: MIT
+references:
+  - type: dataset
+    title: "TCGA-LUAD, Genomic Data Commons"
+    url: "https://portal.gdc.cancer.gov/"
+  - type: dataset
+    title: "GSE10072, NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10072"
+  - type: dataset
+    title: "GSE72094, NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72094"
+  - type: dataset
+    title: "GSE131907, NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907"
+  - type: dataset
+    title: "DepMap Public 24Q4"
+    url: "https://depmap.org/portal/"

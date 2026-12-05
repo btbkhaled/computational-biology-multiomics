@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "samples": 471,
+    "views": 4,
+    "factors": 8,
+    "variance": 29.77342807189496,
+    "variance_pct": 29.77342807189496
+  },
+  "variance": [
+    {
+      "name": "CNV",
+      "value": 0.5639053373105345
+    },
+    {
+      "name": "Methylation",
+      "value": 0.431290077120834
+    },
+    {
+      "name": "Mutation",
+      "value": 0.0296544306255416
+    },
+    {
+      "name": "RNA",
+      "value": 0.16608727781888818
+    }
+  ],
+  "loadings": [
+    {
+      "factor": "Factor 1",
+      "view": "RNA",
+      "feature": "RNA:SP8",
+      "loading": 0.0648072718362098
+    },
+    {
+      "factor": "Factor 2",
+      "view": "RNA",
+      "feature": "RNA:DDX3Y",
+      "loading": -0.2094140415042996
+    },
+    {
+      "factor": "Factor 3",
+      "view": "RNA",
+      "feature": "RNA:XIST",
+      "loading": 0.2499461443630733
+    },
+    {
+      "factor": "Factor 4",
+      "view": "RNA",
+      "feature": "RNA:C16orf89",
+      "loading": -0.2902523491248272
+    },
+    {
+      "factor": "Factor 1",
+      "view": "Methylation",
+      "feature": "Methylation:cg03238075",
+      "loading": 0.0594103892321552
+    },
+    {
+      "factor": "Factor 2",
+      "view": "Methylation",
+      "feature": "Methylation:cg18581963",
+      "loading": 0.2807107260739263
+    },
+    {
+      "factor": "Factor 3",
+      "view": "Methylation",
+      "feature": "Methylation:cg25858008",
+      "loading": 0.2628155344585273
+    },
+    {
+      "factor": "Factor 4",
+      "view": "Methylation",
+      "feature": "Methylation:cg04520047",
+      "loading": 0.3811087082758924
+    },
+    {
+      "factor": "Factor 1",
+      "view": "CNV",
+      "feature": "CNV:GPIHBP1",
+      "loading": 0.3048674138829716
+    },
+    {
+      "factor": "Factor 2",
+      "view": "CNV",
+      "feature": "CNV:AC090206.1",
+      "loading": -0.0440261578932558
+    },
+    {
+      "factor": "Factor 3",
+      "view": "CNV",
+      "feature": "CNV:AC027345.1",
+      "loading": -7.867962487930299e-05
+    },
+    {
+      "factor": "Factor 4",
+      "view": "CNV",
+      "feature": "CNV:SMCO2",
+      "loading": 0.085230787149812
+    },
+    {
+      "factor": "Factor 1",
+      "view": "Mutation",
+      "feature": "Mutation:TTN",
+      "loading": 0.0094530150205526
+    },
+    {
+      "factor": "Factor 2",
+      "view": "Mutation",
+      "feature": "Mutation:KEAP1",
+      "loading": -0.0207980785270403
+    },
+    {
+      "factor": "Factor 3",
+      "view": "Mutation",
+      "feature": "Mutation:MUC16",
+      "loading": -0.0250305152765961
+    },
+    {
+      "factor": "Factor 4",
+      "view": "Mutation",
+      "feature": "Mutation:TP53",
+      "loading": 0.1003327628799753
+    }
+  ],
+  "associations": [
+    {
+      "factor": "Factor 3",
+      "trait": "sex",
+      "statistic": 5736.0,
+      "p": 1.5462153293520599e-49,
+      "fdr": 3.710916790444944e-48
+    },
+    {
+      "factor": "Factor 2",
+      "trait": "sex",
+      "statistic": 8995.0,
+      "p": 2.7009973362589513e-36,
+      "fdr": 3.241196803510742e-35
+    },
+    {
+      "factor": "Factor 5",
+      "trait": "sex",
+      "statistic": 33660.0,
+      "p": 2.8076115255829894e-05,
+      "fdr": 0.0002246089220466
+    },
+    {
+      "factor": "Factor 6",
+      "trait": "age",
+      "statistic": 0.1214810217732835,
+      "p": 0.0083096615837478,
+      "fdr": 0.0498579695024868
+    },
+    {
+      "factor": "Factor 1",
+      "trait": "stage",
+      "statistic": 0.1097505088366377,
+      "p": 0.0180364306056535,
+      "fdr": 0.0865748669071369
+    },
+    {
+      "factor": "Factor 3",
+      "trait": "stage",
+      "statistic": -0.101504221822455,
+      "p": 0.0287995490409389,
+      "fdr": 0.1151981961637558
+    },
+    {
+      "factor": "Factor 1",
+      "trait": "age",
+      "statistic": -0.096172068601806,
+      "p": 0.0369360656442062,
+      "fdr": 0.1266379393515643
+    },
+    {
+      "factor": "Factor 6",
+      "trait": "sex",
+      "statistic": 29863.0,
+      "p": 0.1080658092325765,
+      "fdr": 0.216131618465153
+    },
+    {
+      "factor": "Factor 6",
+      "trait": "stage",
+      "statistic": -0.0799327789313778,
+      "p": 0.0854481877649214,
+      "fdr": 0.216131618465153
+    },
+    {
+      "factor": "Factor 5",
+      "trait": "stage",
+      "statistic": -0.0754810986210439,
+      "p": 0.1044090586228748,
+      "fdr": 0.216131618465153
+    },
+    {
+      "factor": "Factor 8",
+      "trait": "sex",
+      "statistic": 25087.0,
+      "p": 0.1010918727121769,
+      "fdr": 0.216131618465153
+    },
+    {
+      "factor": "Factor 2",
+      "trait": "age",
+      "statistic": 0.0829118789394613,
+      "p": 0.0722225161928374,
+      "fdr": 0.216131618465153
+    },
+    {
+      "factor": "Factor 2",
+      "trait": "stage",
+      "statistic": -0.06652181120289,
+      "p": 0.1525323670966578,
+      "fdr": 0.2815982161784452
+    },
+    {
+      "factor": "Factor 7",
+      "trait": "stage",
+      "statistic": 0.0592454300356337,
+      "p": 0.2027121437496944,
+      "fdr": 0.3420703945152754
+    },
+    {
+      "factor": "Factor 4",
+      "trait": "sex",
+      "statistic": 29328.0,
+      "p": 0.2137939965720471,
+      "fdr": 0.3420703945152754
+    },
+    {
+      "factor": "Factor 4",
+      "trait": "stage",
+      "statistic": 0.0474538876670579,
+      "p": 0.3077258164374644,
+      "fdr": 0.4615887246561966
+    },
+    {
+      "factor": "Factor 1",
+      "trait": "sex",
+      "statistic": 28745.0,
+      "p": 0.3970967623552536,
+      "fdr": 0.5606071939132992
+    },
+    {
+      "factor": "Factor 5",
+      "trait": "age",
+      "statistic": 0.0370368912767907,
+      "p": 0.4225912798207332,
+      "fdr": 0.5634550397609777
+    },
+    {
+      "factor": "Factor 8",
+      "trait": "stage",
+      "statistic": 0.0312050325500128,
+      "p": 0.50252176688065,
+      "fdr": 0.6009807209129482
+    },
+    {
+      "factor": "Factor 7",
+      "trait": "age",
+      "statistic": 0.0293004831284179,
+      "p": 0.5258581307988297,
+      "fdr": 0.6009807209129482
+    }
+  ]
+}

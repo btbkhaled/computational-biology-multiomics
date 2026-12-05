@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-05T07:25:23.972324+00:00",
+  "cohort": {
+    "patients": 585,
+    "rna_samples": 576,
+    "tumor": 517,
+    "normal": 59,
+    "paired": 58,
+    "multiomics": 471,
+    "validation": 107,
+    "singlecell_cells": 26087
+  },
+  "signature": {
+    "version": "signature_v1",
+    "n_up": 100,
+    "n_down": 100,
+    "auc": 0.9985925404644616,
+    "ci_low": 0.9943255334314008,
+    "ci_high": 1.0,
+    "score_difference": 1.7786000344874155,
+    "genes_up_present": 67,
+    "genes_down_present": 68
+  },
+  "de": {
+    "tested": 23663,
+    "significant": 17806,
+    "up": 4284,
+    "down": 2246
+  },
+  "enrichment": {
+    "hallmark_terms": 50,
+    "top_term": "HALLMARK TNFA SIGNALING VIA NFKB",
+    "top_nes": -2.439265211957958
+  },
+  "singlecell": {
+    "cells": 26087,
+    "cell_types": 8,
+    "samples": 22
+  },
+  "multiomics": {
+    "samples": 471,
+    "factors": 8,
+    "variance": 29.77342807189499
+  },
+  "depmap": {
+    "models": 91,
+    "genes": 186,
+    "top_gene": "HOXC10",
+    "top_effect": -0.32030862263552545
+  },
+  "survival": {
+    "cohort": "GSE72094",
+    "c_index": 0.6993016568533479,
+    "hazard_ratio": 1.45742203893428,
+    "p_value": 0.0010339469849724673,
+    "n_model": 393,
+    "n_events": 113
+  },
+  "roc": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.017241379310344827
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.9482758620689655
+    },
+    {
+      "fpr": 0.02040816326530612,
+      "tpr": 0.9482758620689655
+    },
+    {
+      "fpr": 0.02040816326530612,
+      "tpr": 0.9827586206896551
+    },
+    {
+      "fpr": 0.04081632653061224,
+      "tpr": 0.9827586206896551
+    },
+    {
+      "fpr": 0.04081632653061224,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ]
+}

@@ -2,182 +2,245 @@
 
 **Signature Project 02 — Oncology & Precision Medicine**
 
-> **Status:** Phase 0 complete · **GO for LUAD**  
-> **Planned repository:** `computational-biology-multiomics`  
-> **Case study:** lung adenocarcinoma (LUAD)
+[![Live demo](https://img.shields.io/badge/live_dashboard-open-0d9488?logo=vercel&logoColor=white)](https://computational-biology-multiomics.vercel.app)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![R](https://img.shields.io/badge/R-4.6-276DC3?logo=r&logoColor=white)](https://www.r-project.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org)
 
-An end-to-end computational biology platform for bulk RNA-seq, single-cell
+> **Status:** V1 development complete · Phase 0 GO · research use only  
+> **Case study:** lung adenocarcinoma (LUAD)  
+> **Live demo:** <https://computational-biology-multiomics.vercel.app>  
+> **Repository:** `computational-biology-multiomics`
+
+An end-to-end computational-biology platform for bulk RNA-seq, single-cell
 transcriptomics, pathway analysis and multi-omics integration — built around one
 clear oncological question, independent validation and an honest separation
 between **association** and **causality**.
 
 ---
 
-## The question
+## From tumours to mechanisms
 
-> In lung adenocarcinoma, which transcriptomic programs distinguish tumour from
-> adjacent normal lung, are they reproducible in an independent cohort, which cell
-> types express them, and do their candidate genes show selective dependencies in
-> LUAD cancer cell lines?
+> In LUAD, which transcriptomic programs distinguish tumour from adjacent normal
+> lung, are they reproducible in an independent cohort, which cell types express
+> them, and do their candidate genes show selective dependencies in LUAD cancer
+> cell lines?
 
-The project is deliberately narrower than “analyse all cancer omics”. It follows
-one question from raw public data to a validated, interpretable and inspectable
-result.
+The project follows one question from public data to a validated, inspectable
+result. It does not claim to discover a drug or replace experimental validation.
 
----
+### Results at a glance
 
-## Phase 0 snapshot — GO
-
-The live audit is reproducible and frozen in
-[`data/manifests/phase0_audit.json`](data/manifests/phase0_audit.json). Full memo:
-[`docs/phase0_data_audit.md`](docs/phase0_data_audit.md).
-
-| Layer | Audited finding |
+| Evidence | Result |
 |---|---|
-| TCGA-LUAD | **585 cases** · **540 primary tumour** / **59 normal** RNA-seq samples |
-| Paired RNA | **58 patients** with tumour + adjacent normal |
-| Multi-omics | **491 patients** with RNA + methylation + mutation + CNV |
-| Independent validation | **GSE10072**: 58 tumour / 49 normal / 33 paired |
-| Survival | **GSE72094**: 442 LUAD; exploratory, censoring needs harmonisation |
-| Single-cell | **GSE131907**: 58 samples / 44 patients / 208,506 cells |
-| Selected TCGA open data | **12.46 GB** |
-| Annotation releases | Ensembl **116** · MSigDB **2026.2.Hs** · DepMap **26Q3** |
+| TCGA-LUAD discovery | 585 cases · 576 selected RNA samples (517 tumour / 59 normal) |
+| Differential expression | 23,663 genes tested · **17,806** at FDR < 0.05 |
+| Frozen signature | 100 up / 100 down · SHA-256 `83f8be57…` |
+| Independent validation | GSE10072 **AUC 0.999** (0.994–1.000) |
+| Exploratory survival | GSE72094 **C-index 0.699** · HR 1.46 · p = 0.001 |
+| Single-cell | 26,087 cells · 22 samples · 26 clusters · Harmony |
+| Multi-omics | 471 matched patients · 4 views · 8 MOFA+ factors |
+| DepMap | 91 LUAD lines · 51 matched · **0 FDR-significant associations** |
 
-**Conditions:** resolve alive-patient censoring from the GDC clinical supplement,
-obtain DepMap 26Q3 through the portal under its research terms, and pin platform
-annotations before differential expression.
+The negative DepMap result is part of the result: no individual signature-gene
+expression–dependency association survived FDR after multiple-testing correction.
 
 ---
 
-## Planned modules
+## Presentation of the tool
 
-| # | Module | Main output |
-|---|---|---|
-| 1 | Bulk RNA-seq quality control | Sample-level QC report and exclusion log |
-| 2 | Preprocessing and normalisation | Count matrices, TPM/z-scores, batch diagnostics |
-| 3 | Differential gene expression | DESeq2 primary result, edgeR/limma sensitivity |
-| 4 | Gene enrichment | ORA and GSEA against MSigDB Hallmark/Reactome/GO |
-| 5 | Pathway analysis | Pathway activity, leading-edge genes, redundancy map |
-| 6 | Single-cell RNA-seq | QC, integration, clusters, annotation, signature localisation |
-| 7 | Multi-omics integration | MOFA+ factors from RNA, methylation, CNV and mutations |
-| 8 | Drug–target association | DepMap dependencies, Open Targets/ChEMBL mapping |
-| 9 | Biological visualisation | Dash/Plotly dashboard and downloadable reports |
+<p align="center">
+  <img src="marketing/assets/social-card.png" alt="Multi-Omics Intelligence — from tumours to mechanisms" width="100%" />
+</p>
+
+| Differential expression | Single-cell localisation |
+|:---:|:---:|
+| <img src="marketing/screenshots/02-differential-expression.png" alt="Differential expression dashboard" width="100%" /> | <img src="marketing/screenshots/04-single-cell.png" alt="Single-cell dashboard" width="100%" /> |
+| **DESeq2** — 557 samples, 23,663 genes, design and FDR visible. | **Scanpy/Harmony** — 26,087 cells, 26 clusters, signature localisation. |
+
+| Multi-omics factors | DepMap dependency evidence |
+|:---:|:---:|
+| <img src="marketing/screenshots/05-multi-omics.png" alt="Multi-omics dashboard" width="100%" /> | <img src="marketing/screenshots/06-depmap.png" alt="DepMap dashboard" width="100%" /> |
+| **MOFA+** — 471 matched patients, 4 views, 8 factors. | **DepMap 24Q4** — 91 LUAD lines, negative FDR result reported. |
+
+**→ [Open the full marketing gallery](marketing/README.md)**
+
+---
+
+## What is inside
+
+| Module | Output |
+|---|---|
+| **Data audit** | GDC/GEO/DepMap manifests, checksums, licences and versions |
+| **Bulk RNA-seq** | QC, STAR matrix, DESeq2 tumour–normal model, VST |
+| **Signature** | Protein-coding, frozen 200-gene tumour–normal signature |
+| **Validation** | GSE10072 tumour/normal AUC; GSE72094 exploratory Cox model |
+| **Pathways** | ORA + GSEA against Hallmark, Reactome and GO BP |
+| **Single-cell** | GSE131907 subset, Harmony, Leiden, cell-type localisation |
+| **Multi-omics** | MOFA+ on RNA, methylation, CNV and mutation |
+| **DepMap** | LUAD dependency associations and Open Targets drug context |
+| **Dashboard** | Next.js/Recharts, 8 routes, static JSON artifacts |
+| **Report** | Full methods, results, negative findings and limitations |
+
+---
+
+## Evidence chain
+
+| Check | Implementation |
+|---|---|
+| **Discovery/validation separation** | Signature hash stored before GSE10072 scoring |
+| **Effect sizes + FDR** | Shrunken log2FC, BH correction, 95% CIs where applicable |
+| **Covariates** | DESeq2 model includes sex and age |
+| **Independent cohort** | GSE10072, GPL96, 58 tumour / 49 normal / 33 paired |
+| **Survival** | Continuous score, Cox adjusted for age/sex/stage; exploratory |
+| **Single-cell** | 26,087-cell pre-specified subset; labels from original study |
+| **Multi-omics** | 471 matched patients; factor–clinical associations with FDR |
+| **Dependency** | DepMap 24Q4; no FDR-significant individual association |
+| **Reproducibility** | Manifests, seeds, pinned versions, tests and CI |
 
 ---
 
 ## Data strategy
 
-| Source | Planned use | Access |
+| Source | Use | Access |
 |---|---|---|
-| [TCGA / GDC](https://portal.gdc.cancer.gov/) | LUAD discovery: RNA-seq, methylation, mutation, CNV, clinical | Open processed data |
-| [NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/) | Independent tumour/normal and survival validation | Public |
-| [DepMap](https://depmap.org/portal/) | CRISPR dependencies and drug sensitivity in LUAD lines | Public |
-| [Ensembl](https://www.ensembl.org/) | Pinned gene/transcript annotations | Public |
-| [MSigDB](https://www.gsea-msigdb.org/gsea/msigdb/) | Hallmark, Reactome and GO gene sets | Licensed/public subsets |
-| [Open Targets](https://platform.opentargets.org/) / ChEMBL | Drug–target evidence | Public |
+| [TCGA / GDC](https://portal.gdc.cancer.gov/) | LUAD discovery: RNA, methylation, mutation, CNV, clinical | Open tier |
+| [NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/) | GSE10072, GSE72094, GSE131907 | Public |
+| [DepMap](https://depmap.org/portal/) | LUAD CRISPR dependency, 24Q4 | CC BY 4.0 |
+| [Ensembl](https://www.ensembl.org/) | Release 116 / GRCh38.p14 | Public |
+| [MSigDB](https://www.gsea-msigdb.org/gsea/msigdb/) | 2026.2.Hs Hallmark / Reactome / GO | CC BY 4.0 |
+| [Open Targets](https://platform.opentargets.org/) | Drug–target context | Public |
 
-GEO series, releases and sample counts are frozen in the Phase 0 manifest. No
-raw data is committed to Git. DepMap 26Q3 is research-use only and is not
-redistributed; see [`docs/data_licenses.md`](docs/data_licenses.md).
+Full audit: [`docs/phase0_data_audit.md`](docs/phase0_data_audit.md) ·
+Manifest: [`data/manifests/phase0_audit.json`](data/manifests/phase0_audit.json).
+
+No raw or patient-level data is committed. Raw data are downloaded through
+documented, checksummed scripts.
 
 ---
 
-## Planned architecture
+## Architecture
 
-```mermaid
-flowchart LR
-    A[TCGA-LUAD<br/>GDC open data] --> B[Data manifest<br/>checksums + versions]
-    C[GEO validation<br/>GSE10072 / GSE72094] --> B
-    D[GEO scRNA-seq<br/>GSE131907] --> B
-    E[DepMap + annotations<br/>Ensembl / MSigDB] --> B
-
-    B --> F[Bulk RNA-seq pipeline<br/>QC · normalisation · DESeq2]
-    B --> G[Single-cell pipeline<br/>Scanpy · Harmony · annotation]
-    B --> H[Multi-omics pipeline<br/>MOFA+ · clinical associations]
-
-    F --> I[Enrichment & pathways<br/>ORA · GSEA]
-    F --> J[Locked transcriptomic signature]
-    J --> K[Independent validation<br/>GEO cohorts]
-    J --> G
-    J --> L[DepMap dependency<br/>drug-target mapping]
-
-    I --> M[Results warehouse<br/>Parquet / JSON]
-    K --> M
-    G --> M
-    H --> M
-    L --> M
-
-    M --> N[Dash / Plotly dashboard]
-    M --> O[Quarto scientific report]
+```text
+TCGA-LUAD / GSE10072 / GSE72094 / GSE131907 / DepMap
+                         │
+                 manifests + checksums
+                         │
+                 Python + R pipelines
+       ┌─────────────────┼──────────────────┐
+       ▼                 ▼                  ▼
+  Bulk RNA-seq       Single-cell        Multi-omics
+  DESeq2 · edgeR     Scanpy · Harmony    MOFA+
+  limma · apeglm     Leiden · markers    4 views
+       │                 │                  │
+       └─────────────────┼──────────────────┘
+                         ▼
+              frozen signature + validation
+                         │
+             ┌───────────┴───────────┐
+             ▼                       ▼
+       DepMap / Open Targets     Next.js dashboard
+             │                       │
+             └───────────┬───────────┘
+                         ▼
+                 scientific report
 ```
 
-**Offline:** Python 3.12, R 4.6, Bioconductor, Scanpy, MOFA+, Snakemake.  
-**Serving:** Plotly Dash, precomputed Parquet/JSON, Docker.  
-**No raw data or credentials in Git.** Data are downloaded through documented,
-versioned access scripts.
-
-### Planned stack
-
-| Layer | Tools |
-|---|---|
-| Data access | pandas, NumPy, PyArrow, Biopython, GEOparse, GDC/TCGA clients |
-| Bulk RNA-seq | DESeq2, edgeR, limma-voom, apeglm, sva, ComplexHeatmap |
-| Enrichment | clusterProfiler, fgsea, GSEApy, MSigDB |
-| Single-cell | Scanpy, AnnData, scDblFinder, Harmony, scVI (PyTorch, optional) |
-| Multi-omics | MOFA2, mixOmics/DIABLO (optional supervised integration) |
-| Statistics/ML | scikit-learn, statsmodels, PyTorch (optional) |
-| Visualisation | Plotly, Dash, matplotlib, pheatmap |
-| Engineering | Snakemake, uv, renv, Docker, pytest, testthat, GitHub Actions |
-
-PyTorch is reserved for a justified use case (scVI integration or a pre-specified
-predictive model), not added as a decoration.
+**Analysis:** Python 3.12, R 4.6.1, Bioconductor, Scanpy, MOFA+, GSEApy.  
+**Serving:** Next.js 16, React 19, TypeScript, Recharts, static JSON.  
+**Delivery:** Vercel (dashboard), Docker, GitHub Actions.
 
 ---
 
-## Scientific guardrails
+## Run locally
 
-- **Discovery and validation are separated.** The signature is locked before any
-  independent cohort is touched.
-- **Tumour purity and batch are modelled, not ignored.** TCGA source site and
-  purity estimates are covariates; batch-corrected values are for visualisation,
-  not for hiding confounding in differential expression.
-- **FDR control everywhere.** Differential expression, enrichment and
-  factor–clinical associations use explicit multiple-testing correction.
-- **Cells are not replicates.** Single-cell differential expression is performed
-  on pseudobulk per patient, not on individual cells.
-- **Association is not causality.** DepMap dependency and drug–target mapping are
-  prioritisation evidence, not proof of mechanism or clinical efficacy.
-- **No fabricated metrics.** Every number in the dashboard and report comes from a
-  reproducible artifact with a pinned data version.
-- **Research use only.** Nothing here is a diagnostic, prognostic or treatment
-  recommendation.
+```bash
+# Python analysis environment
+uv sync --extra analysis
+
+# R/Bioconductor
+Rscript -e 'BiocManager::install(c("DESeq2","edgeR","limma","apeglm","fgsea"))'
+
+# Phase 0 audit
+uv run python -m multiomics.audit.phase0
+
+# Dashboard
+cd dashboard
+pnpm install
+pnpm dev
+```
+
+The dashboard is a static Next.js app reading exported JSON; it does not run
+models or accept patient data.
+
+Full commands: [`docs/reproducibility.md`](docs/reproducibility.md) ·
+Orchestration: [`workflow/Snakefile`](workflow/Snakefile).
+
+---
+
+## Repository map
+
+```text
+src/multiomics/
+├── audit/           # Phase 0 GDC/GEO/resource audit
+├── ingest/          # GDC S3 downloader with checksums
+├── bulk/            # clinical, counts, DESeq2, signature, enrichment
+├── validation/      # GSE10072 and GSE72094
+├── singlecell/      # subset selection and Scanpy processing
+├── multiomics/      # MOFA+ integration
+├── depmap/          # dependency and drug-target evidence
+└── export_dashboard.py
+R/deseq2.R
+dashboard/           # Next.js/Recharts UI and exported data
+data/manifests/      # Phase 0 and file manifests
+docs/                # plan, audit, data dictionary, model cards, limits
+reports/             # scientific report
+workflow/Snakefile
+```
 
 ---
 
 ## Documentation
 
-- **[Detailed project plan](docs/plan.md)** — scientific design, methods, phases,
-  risks, acceptance criteria and open decisions.
-- **[Phase 0 data audit](docs/phase0_data_audit.md)** — counts, clinical caveats,
-  cohort composition and GO/NO-GO decision.
-- **[Data licences](docs/data_licenses.md)** — TCGA, GEO, DepMap, MSigDB and
-  attribution rules.
-- **[Phase 0 manifest](data/manifests/phase0_audit.json)** — machine-readable
-  snapshot with checksums and pinned releases.
+| Document | Content |
+|---|---|
+| [`docs/plan.md`](docs/plan.md) | Scientific design, phases, risks and decisions |
+| [`docs/phase0_data_audit.md`](docs/phase0_data_audit.md) | Cohort audit and GO decision |
+| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Processed table and JSON schemas |
+| [`docs/data_licenses.md`](docs/data_licenses.md) | TCGA, GEO, DepMap, MSigDB terms |
+| [`docs/model_cards/signature_v1.md`](docs/model_cards/signature_v1.md) | Signature model card |
+| [`docs/model_cards/mofa_v1.md`](docs/model_cards/mofa_v1.md) | MOFA+ model card |
+| [`reports/scientific_report.md`](reports/scientific_report.md) | Full scientific report |
+| [`docs/limitations.md`](docs/limitations.md) | Scientific, engineering and clinical limits |
+| [`docs/acceptance.md`](docs/acceptance.md) | 16/16 V1 acceptance criteria |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Local checks and scientific rules |
 
 ---
 
-## Next step — Phase 1
+## Limitations
 
-Phase 1 builds the reproducible foundation:
+- The 0.999 validation AUC is tumour-versus-normal tissue context, not a clinical
+  diagnostic or prognostic test.
+- TCGA is observational; source-site and purity sensitivity analyses are not in v1.
+- Survival is exploratory and complete-case.
+- Single-cell labels are inherited from GSE131907; the subset is cell-type-capped.
+- MOFA+ factors are latent covariation, not mechanisms; CNV dominates variance.
+- DepMap has no FDR-significant individual expression–dependency association.
+- **Research use only.** Not a medical device or treatment recommendation.
 
-1. Create the Snakemake skeleton and `uv`/`renv` environments.
-2. Add scripted, checksummed downloads for the selected TCGA files.
-3. Harmonise clinical data, including censoring times for alive patients.
-4. Pin GPL96/GPL15048 probe mappings and GENCODE release 116.
-5. Define deterministic one-sample-per-patient selection.
-6. Run a miniature fixture through QC and DESeq2.
-7. Add CI and the first data dictionary.
+---
 
-The Phase 1 gate is a clean fixture run and a signed-off sample sheet — not a
-biological result.
+## Marketing
+
+The screenshot gallery, launch card, social copy and demo script live in
+[`marketing/`](marketing/README.md).
+
+---
+
+<div align="center">
+
+**Signature Project 02 — Computational Biology & Multi-Omics Intelligence**
+
+`TCGA` · `GEO` · `DESeq2` · `Scanpy` · `MOFA+` · `DepMap` · `Next.js` · `TypeScript`
+
+</div>

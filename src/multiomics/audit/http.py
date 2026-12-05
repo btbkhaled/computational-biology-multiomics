@@ -8,8 +8,7 @@ import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 USER_AGENT = (
-    "computational-biology-multiomics/0.1 "
-    "(Phase 0 data audit; contact: bt.khaled@gmail.com)"
+    "computational-biology-multiomics/0.1 (Phase 0 data audit; contact: bt.khaled@gmail.com)"
 )
 DEFAULT_TIMEOUT = 60.0
 

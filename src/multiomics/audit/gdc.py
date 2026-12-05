@@ -238,9 +238,7 @@ def audit_gdc(config: dict[str, Any]) -> dict[str, Any]:
             for sample in case.get("samples", []):
                 patient = patient_from_submitter_id(sample.get("submitter_id"))
                 if patient:
-                    rna_by_patient[patient].add(
-                        str(sample.get("sample_type") or "unknown").lower()
-                    )
+                    rna_by_patient[patient].add(str(sample.get("sample_type") or "unknown").lower())
     paired_patients = [
         patient
         for patient, types in rna_by_patient.items()
@@ -249,9 +247,7 @@ def audit_gdc(config: dict[str, Any]) -> dict[str, Any]:
     normal_only_patients = sum(
         1 for types in rna_by_patient.values() if types == {"solid tissue normal"}
     )
-    tumor_only_patients = sum(
-        1 for types in rna_by_patient.values() if types == {"primary tumor"}
-    )
+    tumor_only_patients = sum(1 for types in rna_by_patient.values() if types == {"primary tumor"})
 
     all_four = rna_patients & methylation_patients & mutation_patients & cnv_patients
     rna_meth_cnv = rna_patients & methylation_patients & cnv_patients
@@ -309,10 +305,7 @@ def audit_gdc(config: dict[str, Any]) -> dict[str, Any]:
         },
         "storage": {
             "selected_open_data_gb": round(
-                rna_size_gb
-                + methylation_size_gb
-                + mutation_size_gb
-                + cnv_size_gb,
+                rna_size_gb + methylation_size_gb + mutation_size_gb + cnv_size_gb,
                 2,
             )
         },

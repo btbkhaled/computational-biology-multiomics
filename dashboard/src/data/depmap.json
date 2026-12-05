@@ -1,0 +1,825 @@
+{
+  "summary": {
+    "release": "DepMap Public 24Q4",
+    "luad_models": 91,
+    "models_with_crispr_and_expression": 51,
+    "signature_genes": 200,
+    "genes_analysed": 186,
+    "genes_missing_crispr": [
+      "C10ORF67",
+      "C11ORF86",
+      "CCDC141",
+      "CR589904.2",
+      "CTXND1",
+      "DPP6",
+      "DUSP13",
+      "FOLR3",
+      "FOXI3",
+      "KRTAP4-1",
+      "METTL11B",
+      "MUC13",
+      "OVCH1",
+      "XAGE1A"
+    ],
+    "genes_missing_expression": [
+      "C10ORF67",
+      "C11ORF86",
+      "CR589904.2"
+    ],
+    "top_gene": "HOXC10",
+    "top_gene_mean_effect": -0.32030862263552545,
+    "top_gene_fraction_dependent": 0.11764705882352941,
+    "top_gene_signature_rho": 0.006515837104072397,
+    "top_gene_signature_fdr": 0.9973131541294317,
+    "significant_signature_associations": 0,
+    "drug_target_rows": 30,
+    "drug_targets_with_evidence": 2,
+    "note": "DepMap 24Q4 is used under CC BY 4.0 for the public dependency layer. Dependency is context-specific and not a clinical efficacy claim. No individual expression-dependency association passed FDR in this analysis; the top mean dependency is reported as an exploratory prioritisation signal, not as a validated vulnerability.",
+    "models_with_data": 51,
+    "genes": 186,
+    "top_effect": -0.32030862263552545
+  },
+  "scatter": [
+    {
+      "signatureScore": 0.2756632899804831,
+      "geneEffect": -0.2242094778619359,
+      "cellLine": "HCC-827",
+      "model": "ACH-000012"
+    },
+    {
+      "signatureScore": -0.0780589024883013,
+      "geneEffect": -0.1141672003427827,
+      "cellLine": "NCI-H1693",
+      "model": "ACH-000021"
+    },
+    {
+      "signatureScore": 0.651906490188986,
+      "geneEffect": -0.1812356932480078,
+      "cellLine": "HCC-827-GR5",
+      "model": "ACH-000029"
+    },
+    {
+      "signatureScore": 0.0403448489852001,
+      "geneEffect": -0.2775443810210828,
+      "cellLine": "PC-14",
+      "model": "ACH-000030"
+    },
+    {
+      "signatureScore": -0.4482878107363923,
+      "geneEffect": -0.1152113174801131,
+      "cellLine": "COR-L105",
+      "model": "ACH-000161"
+    },
+    {
+      "signatureScore": -0.434138501712118,
+      "geneEffect": -0.2834721722248855,
+      "cellLine": "Calu-6",
+      "model": "ACH-000264"
+    },
+    {
+      "signatureScore": 0.2707162039187012,
+      "geneEffect": -0.3723985581073628,
+      "cellLine": "NCI-H2122",
+      "model": "ACH-000311"
+    },
+    {
+      "signatureScore": 0.141535671599172,
+      "geneEffect": -0.2864367428280767,
+      "cellLine": "NCI-H3122",
+      "model": "ACH-000337"
+    },
+    {
+      "signatureScore": -0.1948697024112485,
+      "geneEffect": -0.5777989963843374,
+      "cellLine": "HCC-461",
+      "model": "ACH-000339"
+    },
+    {
+      "signatureScore": -0.4144167901936273,
+      "geneEffect": -0.224459326035323,
+      "cellLine": "NCI-H522",
+      "model": "ACH-000343"
+    },
+    {
+      "signatureScore": 0.1424929347065643,
+      "geneEffect": -0.3430049691508751,
+      "cellLine": "NCI-H1944",
+      "model": "ACH-000414"
+    },
+    {
+      "signatureScore": -0.3568021120901705,
+      "geneEffect": -0.1731613803155851,
+      "cellLine": "NCI-H838",
+      "model": "ACH-000416"
+    },
+    {
+      "signatureScore": 0.0418892097246158,
+      "geneEffect": -0.6036595655587365,
+      "cellLine": "NCI-H1666",
+      "model": "ACH-000448"
+    },
+    {
+      "signatureScore": -0.2218042393448132,
+      "geneEffect": -0.9232418597655716,
+      "cellLine": "NCI-H1792",
+      "model": "ACH-000496"
+    },
+    {
+      "signatureScore": -0.0911577595657572,
+      "geneEffect": -0.4204013440817973,
+      "cellLine": "NCI-H2030",
+      "model": "ACH-000521"
+    },
+    {
+      "signatureScore": -0.4269018775033839,
+      "geneEffect": -0.2689750331380446,
+      "cellLine": "ABC-1",
+      "model": "ACH-000528"
+    },
+    {
+      "signatureScore": -0.0907066326827223,
+      "geneEffect": -0.2901484131996701,
+      "cellLine": "HCC-78",
+      "model": "ACH-000562"
+    },
+    {
+      "signatureScore": 0.1194820003451714,
+      "geneEffect": -0.3293360415727215,
+      "cellLine": "NCI-H1975",
+      "model": "ACH-000587"
+    },
+    {
+      "signatureScore": 0.1775758645472903,
+      "geneEffect": -0.2376396879089412,
+      "cellLine": "NCI-H1437",
+      "model": "ACH-000589"
+    },
+    {
+      "signatureScore": 0.2476518738817332,
+      "geneEffect": -0.3945462523259483,
+      "cellLine": "NCI-H441",
+      "model": "ACH-000638"
+    },
+    {
+      "signatureScore": 0.0452656512142616,
+      "geneEffect": -0.2364170974244195,
+      "cellLine": "NCI-H1355",
+      "model": "ACH-000666"
+    },
+    {
+      "signatureScore": 0.1095359142919774,
+      "geneEffect": -0.186178351804475,
+      "cellLine": "HCC-44",
+      "model": "ACH-000667"
+    },
+    {
+      "signatureScore": -0.1413835563189223,
+      "geneEffect": -0.3594139123234839,
+      "cellLine": "SW 1573",
+      "model": "ACH-000677"
+    },
+    {
+      "signatureScore": 0.2435706627187859,
+      "geneEffect": -0.1466246536942855,
+      "cellLine": "A549",
+      "model": "ACH-000681"
+    },
+    {
+      "signatureScore": 0.0303465951248052,
+      "geneEffect": -0.292442101999679,
+      "cellLine": "EKVX",
+      "model": "ACH-000706"
+    },
+    {
+      "signatureScore": 0.3131931745964317,
+      "geneEffect": -0.3594875701858703,
+      "cellLine": "NCI-H2291",
+      "model": "ACH-000718"
+    },
+    {
+      "signatureScore": 0.1717787840436609,
+      "geneEffect": -0.7430562522897621,
+      "cellLine": "A427",
+      "model": "ACH-000757"
+    },
+    {
+      "signatureScore": 0.3102397417839474,
+      "geneEffect": -0.3159448107713947,
+      "cellLine": "NCI-H1648",
+      "model": "ACH-000766"
+    },
+    {
+      "signatureScore": -0.1423824969068898,
+      "geneEffect": -0.7161745915832705,
+      "cellLine": "RERF-LC-Ad2",
+      "model": "ACH-000774"
+    },
+    {
+      "signatureScore": 0.0234420590192508,
+      "geneEffect": -0.2402598281418737,
+      "cellLine": "NCI-H2023",
+      "model": "ACH-000781"
+    },
+    {
+      "signatureScore": 0.1028201305682213,
+      "geneEffect": -0.2900223024905886,
+      "cellLine": "NCI-H2126",
+      "model": "ACH-000785"
+    },
+    {
+      "signatureScore": -0.2731119997024924,
+      "geneEffect": -0.2650639468110788,
+      "cellLine": "LXF-289",
+      "model": "ACH-000787"
+    },
+    {
+      "signatureScore": -0.1258959506937254,
+      "geneEffect": -0.3760924060262562,
+      "cellLine": "RERF-LC-Ad1",
+      "model": "ACH-000791"
+    },
+    {
+      "signatureScore": -0.1772885346996096,
+      "geneEffect": -0.2687047648641561,
+      "cellLine": "NCI-H322",
+      "model": "ACH-000837"
+    },
+    {
+      "signatureScore": 0.3150725298255516,
+      "geneEffect": -0.3559823776505592,
+      "cellLine": "NCI-H2087",
+      "model": "ACH-000841"
+    },
+    {
+      "signatureScore": -0.2446695678109494,
+      "geneEffect": -0.6329900149397973,
+      "cellLine": "NCI-H1373",
+      "model": "ACH-000845"
+    },
+    {
+      "signatureScore": 0.1499692555814959,
+      "geneEffect": -0.264274534872873,
+      "cellLine": "MOR/CPR",
+      "model": "ACH-000851"
+    },
+    {
+      "signatureScore": 0.1794475347880604,
+      "geneEffect": -0.2977408643119602,
+      "cellLine": "NCI-H358",
+      "model": "ACH-000860"
+    },
+    {
+      "signatureScore": -0.1365335595498702,
+      "geneEffect": -0.1971914982761603,
+      "cellLine": "HOP-62",
+      "model": "ACH-000861"
+    },
+    {
+      "signatureScore": -0.0903668459161067,
+      "geneEffect": -0.347437955471252,
+      "cellLine": "NCI-H1568",
+      "model": "ACH-000869"
+    },
+    {
+      "signatureScore": 0.1377467418655595,
+      "geneEffect": -0.3749973909506845,
+      "cellLine": "HCC515",
+      "model": "ACH-000872"
+    },
+    {
+      "signatureScore": 0.1403687733476512,
+      "geneEffect": -0.2415808247778031,
+      "cellLine": "NCI-H2009",
+      "model": "ACH-000886"
+    },
+    {
+      "signatureScore": -0.1347963157872269,
+      "geneEffect": -0.3290072475149208,
+      "cellLine": "NCI-H1793",
+      "model": "ACH-000888"
+    },
+    {
+      "signatureScore": 0.0001957109515956,
+      "geneEffect": -0.2426851698145606,
+      "cellLine": "NCI-H23",
+      "model": "ACH-000900"
+    },
+    {
+      "signatureScore": 0.0848915343586016,
+      "geneEffect": -0.0273678731837914,
+      "cellLine": "NCI-H1573",
+      "model": "ACH-000916"
+    },
+    {
+      "signatureScore": -0.2485583998579607,
+      "geneEffect": -0.3590966878454706,
+      "cellLine": "NCI-H650",
+      "model": "ACH-000945"
+    },
+    {
+      "signatureScore": -0.608293626535289,
+      "geneEffect": -0.3612791504787391,
+      "cellLine": "SNU-2292",
+      "model": "ACH-002522"
+    },
+    {
+      "signatureScore": -0.0148982091680049,
+      "geneEffect": -0.1584801134398045,
+      "cellLine": "SNU-1327",
+      "model": "ACH-002526"
+    },
+    {
+      "signatureScore": 0.4823093266676675,
+      "geneEffect": -0.3639875502005144,
+      "cellLine": "SNU-2535",
+      "model": "ACH-002531"
+    },
+    {
+      "signatureScore": -0.1375886420920198,
+      "geneEffect": -0.13061206816123,
+      "cellLine": "ETCC-016",
+      "model": "ACH-002650"
+    },
+    {
+      "signatureScore": 0.283459525142157,
+      "geneEffect": -0.2140974295592844,
+      "cellLine": "A549_CRAF_KD",
+      "model": "ACH-003012"
+    }
+  ],
+  "genes": [
+    {
+      "gene": "HOXC10",
+      "n_models": 51,
+      "mean_gene_effect": -0.3203086226355254,
+      "fraction_dependent": 0.1176470588235294,
+      "expression_mean": 2.4614457775452947,
+      "pearson_r": 0.4236831489993904,
+      "pearson_p": 0.0019480171771737,
+      "spearman_r": 0.4382396226711294,
+      "spearman_p": 0.001297869366106,
+      "signature_rho": 0.0065158371040723,
+      "signature_p": 0.963805026065926,
+      "fdr": 0.1811655974771615,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "AKR1B15",
+      "n_models": 51,
+      "mean_gene_effect": -0.2510788797686363,
+      "fraction_dependent": 0.0392156862745098,
+      "expression_mean": 1.378680889986904,
+      "pearson_r": -0.0005035838883125,
+      "pearson_p": 0.9972017054209038,
+      "spearman_r": -0.0760908976198065,
+      "spearman_p": 0.5956290131315972,
+      "signature_rho": 0.0226244343891402,
+      "signature_p": 0.8747835546234314,
+      "fdr": 0.9972017054209038,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "AKR7A3",
+      "n_models": 51,
+      "mean_gene_effect": -0.2250889824114172,
+      "fraction_dependent": 0.0392156862745098,
+      "expression_mean": 0.7888529121311069,
+      "pearson_r": -0.1035940653312658,
+      "pearson_p": 0.4694226958869877,
+      "spearman_r": 0.0129011825472849,
+      "spearman_p": 0.928404450240638,
+      "signature_rho": -0.0438914027149321,
+      "signature_p": 0.7597386584629061,
+      "fdr": 0.9673110950134384,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "CD300LG",
+      "n_models": 51,
+      "mean_gene_effect": -0.2230303044002741,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.0131256645513688,
+      "pearson_r": -0.0279799698009557,
+      "pearson_p": 0.8454701866327616,
+      "spearman_r": 0.0061931056646511,
+      "spearman_p": 0.9655966693143166,
+      "signature_rho": 0.3290497737556561,
+      "signature_p": 0.0183885111360528,
+      "fdr": 0.9898310688643164,
+      "signature_fdr": 0.5822498535730922
+    },
+    {
+      "gene": "DMRTA2",
+      "n_models": 51,
+      "mean_gene_effect": -0.2211597183669182,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 0.4110171902000463,
+      "pearson_r": 0.0239357606274819,
+      "pearson_p": 0.867589080405436,
+      "spearman_r": 0.06604562169575,
+      "spearman_p": 0.6451786136494281,
+      "signature_rho": -0.2658823529411764,
+      "signature_p": 0.0593209893454841,
+      "fdr": 0.9898310688643164,
+      "signature_fdr": 0.5842455662907275
+    },
+    {
+      "gene": "PGLYRP3",
+      "n_models": 51,
+      "mean_gene_effect": -0.2127473755596882,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.0626168707406359,
+      "pearson_r": -0.0198539160744707,
+      "pearson_p": 0.8900160880023866,
+      "spearman_r": -0.1134966099620317,
+      "spearman_p": 0.427777099155921,
+      "signature_rho": -0.1454298642533936,
+      "signature_p": 0.3085565072440035,
+      "fdr": 0.9898310688643164,
+      "signature_fdr": 0.951687485776369
+    },
+    {
+      "gene": "KRT79",
+      "n_models": 51,
+      "mean_gene_effect": -0.207468126155785,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.3871715957344517,
+      "pearson_r": 0.0876928695199581,
+      "pearson_p": 0.5405989837381721,
+      "spearman_r": 0.0232223900742252,
+      "spearman_p": 0.871501644195307,
+      "signature_rho": -0.1320361990950226,
+      "signature_p": 0.3556929581128574,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.951687485776369
+    },
+    {
+      "gene": "HOXC11",
+      "n_models": 51,
+      "mean_gene_effect": -0.2013316615743977,
+      "fraction_dependent": 0.0392156862745098,
+      "expression_mean": 0.8741438151618598,
+      "pearson_r": 0.1465199201180252,
+      "pearson_p": 0.3049052189494767,
+      "spearman_r": 0.1637281013615676,
+      "spearman_p": 0.2509550608333331,
+      "signature_rho": 0.3110407239819004,
+      "signature_p": 0.0263080439765972,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.5822498535730922
+    },
+    {
+      "gene": "HOXC13",
+      "n_models": 51,
+      "mean_gene_effect": -0.1778857826555047,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 1.5575973317817613,
+      "pearson_r": 0.2618448385420608,
+      "pearson_p": 0.0634367165597709,
+      "spearman_r": 0.248574532649899,
+      "spearman_p": 0.0785959527254614,
+      "signature_rho": 0.1411764705882352,
+      "signature_p": 0.3230705535402506,
+      "fdr": 0.8465699205819057,
+      "signature_fdr": 0.951687485776369
+    },
+    {
+      "gene": "MYEOV",
+      "n_models": 51,
+      "mean_gene_effect": -0.1506228485409208,
+      "fraction_dependent": 0.0392156862745098,
+      "expression_mean": 4.614704958484019,
+      "pearson_r": -0.19073866022462,
+      "pearson_p": 0.1800101566726155,
+      "spearman_r": -0.1131221719457013,
+      "spearman_p": 0.4293128469965585,
+      "signature_rho": -0.0221719457013574,
+      "signature_p": 0.8772684530625442,
+      "fdr": 0.8920855018252821,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "BNIP5",
+      "n_models": 51,
+      "mean_gene_effect": -0.1408657819566521,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.0201721319791088,
+      "pearson_r": 0.0454910522138073,
+      "pearson_p": 0.7512577848905171,
+      "spearman_r": 0.0526075990664622,
+      "spearman_p": 0.7138923594064853,
+      "signature_rho": 0.0551131221719457,
+      "signature_p": 0.7008886740660212,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "UGT2B15",
+      "n_models": 51,
+      "mean_gene_effect": -0.1388959240480098,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 0.0874339955953737,
+      "pearson_r": -0.0452322960567214,
+      "pearson_p": 0.7526276914296888,
+      "spearman_r": -0.2966706428232111,
+      "spearman_p": 0.0345172310709027,
+      "signature_rho": -0.0752036199095022,
+      "signature_p": 0.5999373567516573,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.9823687134776432
+    },
+    {
+      "gene": "PPP1R14D",
+      "n_models": 51,
+      "mean_gene_effect": -0.1384437353452319,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.4021412900166374,
+      "pearson_r": 0.1895757958729819,
+      "pearson_p": 0.1827295435261421,
+      "spearman_r": 0.2356878354743166,
+      "spearman_p": 0.0959192144566838,
+      "signature_rho": 0.1270588235294117,
+      "signature_p": 0.3742745495111556,
+      "fdr": 0.8920855018252821,
+      "signature_fdr": 0.951687485776369
+    },
+    {
+      "gene": "CSF3",
+      "n_models": 51,
+      "mean_gene_effect": -0.1369527603178335,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.5064120009816812,
+      "pearson_r": 0.0481705320261916,
+      "pearson_p": 0.7371174393427796,
+      "spearman_r": 0.1705641534605784,
+      "spearman_p": 0.231436408523417,
+      "signature_rho": 0.0246153846153846,
+      "signature_p": 0.8638645233883513,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "KRT83",
+      "n_models": 51,
+      "mean_gene_effect": -0.134987683116646,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 0.6067773311521599,
+      "pearson_r": -0.1056968494070701,
+      "pearson_p": 0.4604020607254124,
+      "spearman_r": -0.2127806891711012,
+      "spearman_p": 0.1338443542245808,
+      "signature_rho": -0.0126696832579185,
+      "signature_p": 0.929685905988612,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "IL37",
+      "n_models": 51,
+      "mean_gene_effect": -0.1287447927460968,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.4376618508212827,
+      "pearson_r": -0.1384773629279579,
+      "pearson_p": 0.3325008167238036,
+      "spearman_r": -0.0664507051795883,
+      "spearman_p": 0.6431487055705972,
+      "signature_rho": -0.023076923076923,
+      "signature_p": 0.8722998521245634,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "ITPKA",
+      "n_models": 51,
+      "mean_gene_effect": -0.1231592417025905,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 1.7444040615689365,
+      "pearson_r": -0.1579106739536028,
+      "pearson_p": 0.2684185660184928,
+      "spearman_r": -0.1998732976389078,
+      "spearman_p": 0.1596559815779557,
+      "signature_rho": -0.0595475113122171,
+      "signature_p": 0.6780830338474888,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.9873568280393802
+    },
+    {
+      "gene": "CD5L",
+      "n_models": 51,
+      "mean_gene_effect": -0.1212983152376871,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 0.0173810467267513,
+      "pearson_r": -0.0053685730329584,
+      "pearson_p": 0.9701748050991522,
+      "spearman_r": 0.0265060878109038,
+      "spearman_p": 0.8535185193737742,
+      "signature_rho": -0.0991855203619909,
+      "signature_p": 0.4886381265439417,
+      "fdr": 0.9969752140797916,
+      "signature_fdr": 0.9772762530878836
+    },
+    {
+      "gene": "SEMA3G",
+      "n_models": 51,
+      "mean_gene_effect": -0.120638738149842,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.4871059699352935,
+      "pearson_r": 0.1470043862422158,
+      "pearson_p": 0.3032913909418562,
+      "spearman_r": 0.0998709871189861,
+      "spearman_p": 0.4856236908544045,
+      "signature_rho": 0.0513122171945701,
+      "signature_p": 0.720647392664547,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "SLC6A4",
+      "n_models": 51,
+      "mean_gene_effect": -0.1202531422511282,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.0703976519718945,
+      "pearson_r": -0.0615296650169397,
+      "pearson_p": 0.667979241789039,
+      "spearman_r": -0.0684542783064487,
+      "spearman_p": 0.6331467783042388,
+      "signature_rho": 0.0194570135746606,
+      "signature_p": 0.8922016467263034,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "COL11A1",
+      "n_models": 51,
+      "mean_gene_effect": -0.1200124429431314,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.4294504321743784,
+      "pearson_r": 0.1293968719670341,
+      "pearson_p": 0.3654748009294406,
+      "spearman_r": 0.0258728356003684,
+      "spearman_p": 0.8569810715927624,
+      "signature_rho": 0.2885972850678733,
+      "signature_p": 0.0399922546709999,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.5822498535730922
+    },
+    {
+      "gene": "PI16",
+      "n_models": 51,
+      "mean_gene_effect": -0.1194248831981531,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.1027949049260436,
+      "pearson_r": -0.2310784504843341,
+      "pearson_p": 0.1027881690578771,
+      "spearman_r": -0.1154320257142319,
+      "spearman_p": 0.4198886264165251,
+      "signature_rho": 0.1831674208144796,
+      "signature_p": 0.1982460350129692,
+      "fdr": 0.8920855018252821,
+      "signature_fdr": 0.838040057100279
+    },
+    {
+      "gene": "MYZAP",
+      "n_models": 51,
+      "mean_gene_effect": -0.1186152155701033,
+      "fraction_dependent": 0.0,
+      "expression_mean": 1.3905482895183705,
+      "pearson_r": -0.013819167261715,
+      "pearson_p": 0.923324782048298,
+      "spearman_r": -0.031948592763668,
+      "spearman_p": 0.8238787341892819,
+      "signature_rho": 0.0161990950226244,
+      "signature_p": 0.9101700476203158,
+      "fdr": 0.9898310688643164,
+      "signature_fdr": 0.9973131541294316
+    },
+    {
+      "gene": "RTKN2",
+      "n_models": 51,
+      "mean_gene_effect": -0.1171006094508293,
+      "fraction_dependent": 0.0,
+      "expression_mean": 2.2592212239448908,
+      "pearson_r": -0.2117736278470397,
+      "pearson_p": 0.1357380071659468,
+      "spearman_r": -0.2338514446626719,
+      "spearman_p": 0.098611856832563,
+      "signature_rho": -0.0614479638009049,
+      "signature_p": 0.6683945691569753,
+      "fdr": 0.8920855018252821,
+      "signature_fdr": 0.9873568280393802
+    },
+    {
+      "gene": "LHX5",
+      "n_models": 51,
+      "mean_gene_effect": -0.1120638199456247,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 0.185061302554111,
+      "pearson_r": 0.1972321363539707,
+      "pearson_p": 0.1653592919896871,
+      "spearman_r": -0.0122367388018961,
+      "spearman_p": 0.9320829257225174,
+      "signature_rho": 0.2811764705882352,
+      "signature_p": 0.0456358674091932,
+      "fdr": 0.8920855018252821,
+      "signature_fdr": 0.5822498535730922
+    },
+    {
+      "gene": "GYPE",
+      "n_models": 48,
+      "mean_gene_effect": -0.1081647646281752,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.0631415821077309,
+      "pearson_r": -0.3753784004464054,
+      "pearson_p": 0.0085622325223006,
+      "spearman_r": -0.2091746003270993,
+      "spearman_p": 0.1536252094832738,
+      "signature_rho": 0.0653495440729483,
+      "signature_p": 0.6590011303638342,
+      "fdr": 0.3981438122869789,
+      "signature_fdr": 0.9873568280393802
+    },
+    {
+      "gene": "GAL",
+      "n_models": 51,
+      "mean_gene_effect": -0.1036247866292107,
+      "fraction_dependent": 0.0196078431372549,
+      "expression_mean": 2.7299609280745805,
+      "pearson_r": 0.1383724084154144,
+      "pearson_p": 0.3328709562530952,
+      "spearman_r": 0.2549214849035677,
+      "spearman_p": 0.0710235262545929,
+      "signature_rho": -0.2346606334841628,
+      "signature_p": 0.097418250644815,
+      "fdr": 0.9647841648694566,
+      "signature_fdr": 0.6350717348835191
+    },
+    {
+      "gene": "TCN1",
+      "n_models": 51,
+      "mean_gene_effect": -0.1019048507740628,
+      "fraction_dependent": 0.0,
+      "expression_mean": 1.323802807069133,
+      "pearson_r": 0.0197305903777025,
+      "pearson_p": 0.890695099690713,
+      "spearman_r": -0.0729659428715522,
+      "spearman_p": 0.6108629898705814,
+      "signature_rho": -0.1936651583710407,
+      "signature_p": 0.1732956649444668,
+      "fdr": 0.9898310688643164,
+      "signature_fdr": 0.8049110508725744
+    },
+    {
+      "gene": "CRABP2",
+      "n_models": 51,
+      "mean_gene_effect": -0.1001010289961023,
+      "fraction_dependent": 0.0,
+      "expression_mean": 5.1158879263053345,
+      "pearson_r": 0.0520417510716108,
+      "pearson_p": 0.7168404524630552,
+      "spearman_r": 0.0007239819004524,
+      "spearman_p": 0.9959770151888367,
+      "signature_rho": -0.0004524886877828,
+      "signature_p": 0.9974856282020952,
+      "fdr": 0.9876646606317088,
+      "signature_fdr": 0.9974856282020952
+    },
+    {
+      "gene": "PAEP",
+      "n_models": 51,
+      "mean_gene_effect": -0.0992696400509104,
+      "fraction_dependent": 0.0,
+      "expression_mean": 0.5337555411019796,
+      "pearson_r": 0.0008079770114989,
+      "pearson_p": 0.9955102800682962,
+      "spearman_r": -0.0105989183365534,
+      "spearman_p": 0.9411560297910851,
+      "signature_rho": -0.095656108597285,
+      "signature_p": 0.5043126240877152,
+      "fdr": 0.9972017054209038,
+      "signature_fdr": 0.9823687134776432
+    }
+  ],
+  "drug_targets": [
+    {
+      "gene": "TRPM8",
+      "ensembl_id": "ENSG00000144481",
+      "approved_symbol": "TRPM8",
+      "drug_count": 3,
+      "drugs": [
+        "ELISMETREP",
+        "D-3263",
+        "MENTHOL"
+      ]
+    },
+    {
+      "gene": "DLL3",
+      "ensembl_id": "ENSG00000090932",
+      "approved_symbol": "DLL3",
+      "drug_count": 2,
+      "drugs": [
+        "ROVALPITUZUMAB TESIRINE",
+        "TARLATAMAB"
+      ]
+    }
+  ]
+}
