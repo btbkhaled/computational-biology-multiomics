@@ -1,0 +1,42 @@
+# Project 02 — local-first data and analysis workspace
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# R / renv
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/staging/
+renv/python/
+
+# Data and derived results — never commit raw or patient-level data
+data/raw/
+data/interim/
+data/processed/
+results/
+cache/
+logs/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Dashboard / report build output
+dashboard/assets/generated/
+reports/_site/
+reports/_freeze/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

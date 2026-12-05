@@ -1,0 +1,44 @@
+project:
+  name: LUAD
+  label: Lung adenocarcinoma
+  repository: computational-biology-multiomics
+
+gdc:
+  api: https://api.gdc.cancer.gov
+  project_id: TCGA-LUAD
+  rna:
+    data_type: Gene Expression Quantification
+    experimental_strategy: RNA-Seq
+    workflow: STAR - Counts
+  methylation:
+    data_type: Methylation Beta Value
+  mutation:
+    data_type: Masked Somatic Mutation
+    workflow: Aliquot Ensemble Somatic Variant Merging and Masking
+  copy_number:
+    data_type: Gene Level Copy Number
+    workflow: ASCAT3
+  clinical:
+    data_type: Clinical Supplement
+
+geo:
+  tumour_normal_validation: GSE10072
+  survival_validation: GSE72094
+  survival_sensitivity: GSE68465
+  single_cell: GSE131907
+
+resources:
+  ensembl_software_api: https://rest.ensembl.org/info/software?content-type=application/json
+  ensembl_assembly_api: https://rest.ensembl.org/info/assembly/homo_sapiens?content-type=application/json
+  msigdb_release_index: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/
+  depmap_catalogue: https://depmap.org/portal/api/no-captcha/download/files
+  open_targets_release: "26.09"
+  chembl_release: "37"
+
+analysis:
+  primary_contrast: primary tumour vs solid tissue normal
+  de_fdr: 0.05
+  de_abs_log2fc: 1.0
+  signature_up_genes: 100
+  signature_down_genes: 100
+  random_seed: 42
