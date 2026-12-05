@@ -192,8 +192,8 @@ documented limitations, not hidden adjustments.
 | Tumour / normal | 498 / 59 |
 | Genes tested | 23,663 |
 | Significant at FDR < 0.05 | **17,806** |
-| Up at FDR < 0.05 and |log2FC| ≥ 1 | **4,284** |
-| Down at FDR < 0.05 and |log2FC| ≥ 1 | **2,246** |
+| Up at FDR < 0.05 and \|log2FC\| ≥ 1 | **4,284** |
+| Down at FDR < 0.05 and \|log2FC\| ≥ 1 | **2,246** |
 
 Top signals include **PYCR1**, **FAM83A**, **ETV4** and **TEDC2** upregulated, and
 **OTUD1**, **STX11**, **EPAS1** and **PECAM1** downregulated. The full table is in
@@ -206,7 +206,7 @@ Top signals include **PYCR1**, **FAM83A**, **ETV4** and **TEDC2** upregulated, a
 | Version | `signature_v1` |
 | Up / down genes | 100 / 100 |
 | SHA-256 | `83f8be578c2f…24261` |
-| Selection | FDR < 0.05, |log2FC| ≥ 1, protein-coding, exclusions |
+| Selection | FDR < 0.05, \|log2FC\| ≥ 1, protein-coding, exclusions |
 
 The up program includes **PITX2, BARX1, PRAME, HOXC13, TRPM8, DLL3, FAM83A and
 SPINK1**; the down program includes **AGER, SFTPC, FABP4, CD300LG and FCN3**.
